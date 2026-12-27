@@ -37,6 +37,13 @@ const PRESETS = {
   full: { title: 'Full body', type: 'muscu', ex: () => [ex('Squat', 3, 8, 60, 120), ex('Développé couché', 3, 8, 55, 120), ex('Rowing haltère', 3, 10, 22, 90), ex('Développé militaire', 3, 10, 30, 90), ex('Gainage', 3, '45 s', '', 45)] },
   cardio: { title: 'Cardio fractionné', type: 'cardio', ex: () => [ex('Échauffement vélo', 1, '10 min', '', 60), ex('Course : 1 min rapide, 1 min lente', 8, '2 min', '', 30), ex('Rameur', 3, '500 m', '', 90), ex('Retour au calme', 1, '5 min', '', 0)] },
   mobi: { title: 'Mobilité et gainage', type: 'mobi', ex: () => [ex('Mobilité hanches', 2, '1 min', '', 30), ex('Mobilité épaules', 2, '1 min', '', 30), ex('Gainage face', 3, '45 s', '', 30), ex('Gainage latéral', 3, '30 s', '', 30), ex('Étirements', 1, '10 min', '', 0)] },
+  hiit: { title: 'HIIT 15 min : cardio et force', type: 'cardio', ex: () => [
+    ex('Échauffement : jumping jacks, montées de genoux, squats, marche en planche', 4, '30 s', '', 0),
+    ex('Circuit : burpees avec pompe', 1, '40 s', '', 10), ex('Circuit : squats sautés', 1, '40 s', '', 10), ex('Circuit : pompes', 1, '40 s', '', 10),
+    ex('Circuit : mountain climbers', 1, '40 s', '', 10), ex('Circuit : fentes sautées alternées', 1, '40 s', '', 10), ex('Circuit : planche, toucher les épaules', 1, '40 s', '', 30),
+    ...[1, 2].flatMap(t => [ex(`Tabata tour ${t} : burpees`, 1, '20 s', '', 10), ex(`Tabata tour ${t} : pompes explosives`, 1, '20 s', '', 10), ex(`Tabata tour ${t} : sprint sur place`, 1, '20 s', '', 10), ex(`Tabata tour ${t} : squats sautés`, 1, '20 s', '', t === 2 ? 30 : 10)]),
+    ex('Finisher, max de tours : 5 burpees, 10 pompes, 15 squats', 1, '2 min', '', 0),
+    ex('Retour au calme : marche et étirements', 1, '1 min', '', 0)] },
 };
 const PROGRAMS = {
   ppl: ['push', 'pull', 'legs', null, 'full', 'cardio', null],
